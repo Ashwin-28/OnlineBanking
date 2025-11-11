@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Banking - Transactions</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h2>Online Banking</h2>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="transfer.html">Transfer</a>
+                <a href="transactions.html" class="active">Transactions</a>
+                <a href="#" id="logoutBtn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <h1 class="page-title">Transaction History</h1>
+        <p class="page-subtitle">View all your recent transactions and activity</p>
+        
+        <div class="filter-section">
+            <div class="form-group">
+                <label for="accountFilter">Filter by Account</label>
+                <select id="accountFilter">
+                    <option value="">All Accounts</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="transactions-container">
+            <table class="transactions-table">
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Account</th>
+                        <th>Description</th>
+                        <th>Amount</th>
+                        <th>Balance After</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionsBody">
+                    <!-- Transactions will be loaded here -->
+                </tbody>
+            </table>
+            <div id="noTransactions" class="no-data hidden">
+                <p>No transactions found</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/transactions.js"></script>
+</body>
+</html>

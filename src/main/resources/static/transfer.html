@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Online Banking - Transfer Money</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <h2>Online Banking</h2>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="transfer.html" class="active">Transfer</a>
+                <a href="transactions.html">Transactions</a>
+                <a href="#" id="logoutBtn">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <h1 class="page-title">Transfer Money</h1>
+        <p class="page-subtitle">Deposit, withdraw, or transfer funds between accounts</p>
+        
+        <div class="transfer-container">
+            <div class="tab-buttons">
+                <button class="tab-btn active" data-tab="deposit">Deposit</button>
+                <button class="tab-btn" data-tab="withdraw">Withdraw</button>
+                <button class="tab-btn" data-tab="transfer">Transfer</button>
+            </div>
+
+            <!-- Deposit Tab -->
+            <div id="deposit" class="tab-content active">
+                <form id="depositForm" class="transaction-form">
+                    <div class="form-group">
+                        <label for="depositAccount">Select Account</label>
+                        <select id="depositAccount" name="accountNumber" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="depositAmount">Amount</label>
+                        <div class="amount-input-wrapper">
+                            <input type="number" id="depositAmount" name="amount" step="0.01" min="0.01" placeholder="0.00" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="depositDescription">Description (Optional)</label>
+                        <input type="text" id="depositDescription" name="description" placeholder="Add a note">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Complete Deposit</button>
+                    <div id="depositMessage" class="message"></div>
+                </form>
+            </div>
+
+            <!-- Withdraw Tab -->
+            <div id="withdraw" class="tab-content">
+                <form id="withdrawForm" class="transaction-form">
+                    <div class="form-group">
+                        <label for="withdrawAccount">Select Account</label>
+                        <select id="withdrawAccount" name="accountNumber" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="withdrawAmount">Amount</label>
+                        <div class="amount-input-wrapper">
+                            <input type="number" id="withdrawAmount" name="amount" step="0.01" min="0.01" placeholder="0.00" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="withdrawDescription">Description (Optional)</label>
+                        <input type="text" id="withdrawDescription" name="description" placeholder="Add a note">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Complete Withdrawal</button>
+                    <div id="withdrawMessage" class="message"></div>
+                </form>
+            </div>
+
+            <!-- Transfer Tab -->
+            <div id="transfer" class="tab-content">
+                <form id="transferForm" class="transaction-form">
+                    <div class="form-group">
+                        <label for="transferFromAccount">From Account</label>
+                        <select id="transferFromAccount" name="accountNumber" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="transferToAccount">To Account Number</label>
+                        <input type="text" id="transferToAccount" name="toAccountNumber" placeholder="Enter account number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="transferAmount">Amount</label>
+                        <div class="amount-input-wrapper">
+                            <input type="number" id="transferAmount" name="amount" step="0.01" min="0.01" placeholder="0.00" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="transferDescription">Description (Optional)</label>
+                        <input type="text" id="transferDescription" name="description" placeholder="Add a note">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Complete Transfer</button>
+                    <div id="transferMessage" class="message"></div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/transfer.js"></script>
+</body>
+</html>
